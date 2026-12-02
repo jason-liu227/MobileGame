@@ -5743,18 +5743,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4339838977110110908, guid: f3ed5ea7fbf17184690d0aace82d0918, type: 3}
-      propertyPath: m_Color.b
-      value: 0.854064
-      objectReference: {fileID: 0}
-    - target: {fileID: 4339838977110110908, guid: f3ed5ea7fbf17184690d0aace82d0918, type: 3}
-      propertyPath: m_Color.g
-      value: 0.9528302
-      objectReference: {fileID: 0}
-    - target: {fileID: 4339838977110110908, guid: f3ed5ea7fbf17184690d0aace82d0918, type: 3}
-      propertyPath: m_Color.r
-      value: 0.013483422
-      objectReference: {fileID: 0}
     - target: {fileID: 6429385512077312029, guid: f3ed5ea7fbf17184690d0aace82d0918, type: 3}
       propertyPath: m_Name
       value: Player
