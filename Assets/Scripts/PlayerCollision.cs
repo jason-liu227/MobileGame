@@ -17,7 +17,7 @@ public class PlayerCollision : MonoBehaviour
         Debug.Log("Player hit an obstacle!");
 
         // Crash feedback
-        SpriteRenderer sprite = GetComponent<SpriteRenderer>();
+        SpriteRenderer sprite = GetComponentInChildren<SpriteRenderer>();
 
         if (sprite != null)
             sprite.color = Color.red;

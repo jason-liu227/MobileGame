@@ -8,8 +8,8 @@ public class ObstacleSpawner : MonoBehaviour
     [SerializeField] private GameObject obstaclePrefab;
 
     [Header("Track")]
-    [SerializeField] private float topY = 3.5f;
-    [SerializeField] private float bottomY = -3.5f;
+    [SerializeField] private float topY = 2.5f;
+    [SerializeField] private float bottomY = -2.5f;
 
     [Header("Spawning")]
     [SerializeField] private float spawnAhead = 22f;
@@ -25,6 +25,7 @@ public class ObstacleSpawner : MonoBehaviour
     [SerializeField] private CoinPool coinPool;
     [SerializeField] private float coinOffset = 1.5f;
     [SerializeField] private float coinSpacing = 0.8f;
+    [SerializeField] private float coinInsetFromWall = 0.5f;
 
     private readonly Queue<GameObject> available =
         new Queue<GameObject>();
@@ -95,8 +96,8 @@ public class ObstacleSpawner : MonoBehaviour
         bool onTop = Random.value > 0.5f;
         float y = onTop ? topY : bottomY;
 
-        obstacle.transform.position =
-            new Vector3(nextSpawnX, y, 0f);
+        Quaternion rotation = onTop ? Quaternion.Euler(0f, 0f, 180f) : Quaternion.identity;
+        obstacle.transform.SetPositionAndRotation(new Vector3(nextSpawnX, y, 0f), rotation);
 
         obstacle.SetActive(true);
         active.Add(obstacle);
@@ -115,6 +116,7 @@ public class ObstacleSpawner : MonoBehaviour
             {
                 Vector3 coinPosition = obstacle.transform.position;
                 coinPosition.x -= coinOffset + i * coinSpacing;
+                coinPosition.y += onTop ? -coinInsetFromWall : coinInsetFromWall;
 
                 coinPool.Spawn(coinPosition, speed);
             }
