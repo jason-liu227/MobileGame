@@ -334,8 +334,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
   player: {fileID: 615580163}
   obstaclePrefab: {fileID: 6420034278255041252, guid: f24795f5826a88e48b22e45a758b3367, type: 3}
-  topY: 2
-  bottomY: -2
+  topY: 2.5
+  bottomY: -2.5
   spawnAhead: 22
   despawnBehind: 12
   minSpacing: 7
@@ -346,6 +346,7 @@ MonoBehaviour:
   coinPool: {fileID: 1026213044}
   coinOffset: 1.5
   coinSpacing: 0.8
+  coinInsetFromWall: 0.5
 --- !u!4 &72648802
 Transform:
   m_ObjectHideFlags: 0
