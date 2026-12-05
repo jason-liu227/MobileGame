@@ -428,3 +428,360 @@ This lab helped me understand how to configure rendering quality for Android dev
 The memory measurements showed that textures, audio and managed memory were below the provisional category budgets. The non-profiled Android PSS retest also met the total-memory target, although the remaining headroom was relatively small.
 
 Dashline maintained frame times close to the 60 FPS target on the Mid tier. The next priorities are verifying the manual Low-tier override on Android, confirming any remaining art and import-setting requirements, and completing the final CA2 evidence and commit checks.
+
+## Week 9 — Lab B: CA3 Planning and Store Presence Draft
+
+### Work Completed
+
+- Reviewed the CA2 vertical slice and identified the remaining tasks for CA3.
+- Established performance, resilience and store presence targets for the final development sprint.
+- Repeated the six Android resilience scenarios three times on my Samsung Galaxy S25 FE.
+- Prepared the Dashline store presence presentation for Async Pack 2.
+- Created a game icon based on the white square player character and the gravity-reversal mechanic.
+- Captured six gameplay and interface screenshots for the store presence draft.
+- Prepared short and long store descriptions.
+- Reviewed competing mobile arcade and endless runner games.
+- Completed Async Pack 2.
+
+### CA3 Performance Targets
+
+| Metric | Target |
+|---|---|
+| Balanced frame rate | 60 FPS |
+| Average frame time | Approximately 16.67 ms |
+| Sustained p99 frame time | 17.1 ms or lower |
+| Thermal soak duration | 10 minutes |
+| Android Total PSS | Under 400 MiB |
+| Resilience scenarios | 6/6 passed |
+
+The sustained p99 target was established using the Week 7 thermal soak results. The highest selected p99 measurement near the end of that test was 17.08 ms.
+
+The aim is to maintain consistent gameplay performance while completing the remaining visual and quality improvements.
+
+### Resilience Testing
+
+| Scenario | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|
+| Background and resume | PASS | PASS | PASS |
+| No network / Airplane Mode | PASS | PASS | PASS |
+| Rotation and orientation | PASS | PASS | PASS |
+| Battery Saver | PASS | PASS | PASS |
+| Low-memory handling | PASS | PASS | PASS |
+| Cold start / Home / Return | PASS | PASS | PASS |
+
+**Total result: 18/18 scenario executions passed.**
+
+All six scenarios were successfully repeated three times on my own Android device. These results represent individual scenario executions rather than 18 independently measured crash-free sessions.
+
+Testing on a second device remains unconfirmed.
+
+### Async Pack 2 — Store Presence Draft
+
+I created a store presence presentation for Dashline containing the following:
+
+- Game overview and target audience.
+- Game icon and visual identity.
+- Reference icon moodboard.
+- Feature graphic concept.
+- Gameplay screenshot plan.
+- Short and long store descriptions.
+- Competitor analysis.
+- Proposed store presence improvements.
+
+The competitor research focused on established mobile games, including Geometry Dash, Jetpack Joyride, Subway Surfers, Crossy Road and Temple Run 2.
+
+I used these games as visual references for recognisable characters, strong colour contrast and clear communication of gameplay mechanics.
+
+The presentation included six screenshots from the actual Dashline development build. These showed gravity reversal, coin collection, ceiling movement, settings, pausing and the game-over screen.
+
+The screenshots still contained gameplay HUD elements and development information, which would need to be removed before producing the final store assets.
+
+### Reflection
+
+This lab helped me identify the remaining work required for CA3 after completing the CA2 vertical slice.
+
+Repeating the Android resilience scenarios increased my confidence in the game's ability to recover from common mobile interruptions.
+
+Creating the store presence draft also helped me consider how Dashline would be presented to someone who had not played the game before.
+
+The next priority is converting the draft promotional materials into correctly sized store assets and capturing clean gameplay screenshots.
+
+---
+
+## Week 10 — Lab A: Store Presence Assets and Copy
+
+**Project:** Endless Runner — Dashline  
+**Device:** Samsung Galaxy S25 FE (Android 16)  
+**Unity:** 6.6
+
+### Work Completed
+
+- Exported the Dashline store icon at 512 × 512 pixels.
+- Checked the icon's readability at 48 × 48 pixels.
+- Created a promotional feature graphic.
+- Cropped the feature graphic to 1024 × 500 pixels.
+- Created `StoreShot.cs` and `DebugShotButton.cs`.
+- Added a development-only screenshot button to the gameplay scene.
+- Tested the screenshot capture system in the Unity Editor.
+- Captured gameplay screenshots on a physical Android device.
+- Transferred screenshots from the phone using ADB.
+- Prepared four landscape screenshots at 1920 × 1080 pixels.
+- Prepared the store asset checklist.
+- Wrote two short descriptions and a long store description.
+
+### App Icon
+
+The Dashline icon uses the white square player character as its main silhouette.
+
+The dark navy background, cyan movement trails and pink obstacles communicate the speed and gravity-reversal mechanics of the game.
+
+The original icon was resized from 1254 × 1254 pixels to 512 × 512 pixels to meet the Google Play store icon requirements.
+
+I also checked the icon at 48 × 48 pixels and confirmed that the character remained visible at the smaller size.
+
+Independent peer recognition testing was not recorded.
+
+### Feature Graphic
+
+I created a promotional feature graphic containing the Dashline title, white player character, directional arrows, obstacles and collectible coins.
+
+The purple background and cyan platforms were chosen to match the visual style of the actual gameplay.
+
+The initial graphic was 1024 × 512 pixels. I cropped six pixels from the top and bottom to produce the required 1024 × 500 dimensions without stretching the image.
+
+### Screenshot Capture System
+
+I created two scripts in `Assets/Scripts/Store/`:
+
+| Script | Purpose |
+|---|---|
+| `StoreShot.cs` | Temporarily hides the gameplay HUD and captures a screenshot |
+| `DebugShotButton.cs` | Provides a screenshot capture button in Development Builds |
+
+The screenshot manager was placed outside the gameplay HUD so that it remained active while the HUD was disabled.
+
+The screenshot button was placed inside the HUD so that it would also disappear during capture.
+
+The capture system uses Unity `Awaitable` to wait for the next frame before capturing the screenshot. The HUD is restored after a short delay.
+
+I retained a screenshot `superSize` value of 1 because my Android device already supports a 1080-pixel short-side resolution.
+
+### Screenshot Testing
+
+| Test | Result |
+|---|---|
+| Screenshot button appears in Development Build | PASS |
+| Gameplay HUD temporarily disappears | PASS |
+| Screenshot is captured | PASS |
+| HUD returns after capture | PASS |
+| Screenshots captured on Android | PASS |
+| Screenshots transferred using ADB | PASS |
+
+During the ADB transfer, I initially received an error because the relative destination folder did not exist inside the Unity Android SDK directory.
+
+I resolved this by creating the destination folder inside my project and using an absolute Windows path.
+
+### Final Store Assets
+
+| Asset | Dimensions | Format |
+|---|---|---|
+| `icon-A.png` | 512 × 512 | 32-bit PNG |
+| `feature-1024x500.png` | 1024 × 500 | 24-bit PNG |
+| `01-gravity-flip.png` | 1920 × 1080 | PNG |
+| `02-coin-collection.png` | 1920 × 1080 | PNG |
+| `03-ceiling-running.png` | 1920 × 1080 | PNG |
+| `04-obstacle-avoidance.png` | 1920 × 1080 | PNG |
+
+The original Android captures used a 2340 × 1080 landscape resolution. The screenshots were prepared at a 16:9 aspect ratio for the store listing.
+
+The uploaded image copies used during conversion had been compressed and reduced in resolution, so some upscaling was required. The final screenshots preserve the gameplay proportions without stretching.
+
+The gameplay HUD and Development Build watermark were removed from the final store images.
+
+### Store Descriptions
+
+**Short description A:**
+
+Flip gravity, dodge spikes and feel the rush in a fast-paced arcade runner.
+
+**Short description B:**
+
+Defy gravity, collect coins and chase higher scores in a tense arcade runner.
+
+Both descriptions are within the 80-character limit.
+
+The long description focuses on gravity reversal, obstacle avoidance, coin collection, upgrades, scoring and configurable gameplay settings.
+
+I included a statement explaining that game progress is saved locally on the device.
+
+### Documentation
+
+The store assets and supporting documentation were prepared for the following directory:
+
+`docs/store/`
+
+The supporting documents are:
+
+- `asset-checklist.md`
+- `descriptions.md`
+
+The asset checklist records the required dimensions, image formats, screenshot count and visual quality requirements.
+
+### Reflection
+
+This lab helped me understand the difference between development screenshots and promotional assets suitable for a mobile store listing.
+
+Implementing a dedicated screenshot capture system made it easier to capture gameplay without manually disabling individual UI elements.
+
+The store icon, feature graphic and screenshots now provide a consistent visual identity for Dashline.
+
+The next priority is evaluating the store assets, improving how the main gameplay mechanic is communicated and configuring the Android adaptive launcher icon.
+
+---
+
+## Week 10 — Lab B: Store Presence Critique and Adaptive Launcher Icon
+
+**Project:** Endless Runner — Dashline  
+**Device:** Samsung Galaxy S25 FE (Android 16)
+
+### Work Completed
+
+- Created an alternative Dashline store icon.
+- Prepared A/B alternatives for the icon, screenshots and short description.
+- Conducted a developer self-evaluation of the three comparisons.
+- Selected Version A for all three comparisons.
+- Identified two store presence improvements.
+- Prepared critique documentation.
+- Created separate foreground and background layers for the Android adaptive launcher icon.
+
+### Round 1 — Icon Comparison
+
+Two versions of the Dashline icon were prepared.
+
+| Version | Design |
+|---|---|
+| A | Original navy background with white character, cyan movement trails and pink obstacles |
+| B | Purple gameplay-inspired background with gravity arrows, spikes and collectible coins |
+
+**Selected version: A**
+
+### Evaluation Reasons
+
+- The white player character is easily recognisable.
+- The simpler design is more readable at smaller sizes.
+- The navy background provides strong contrast against the character.
+
+I selected Version A because it provides a clearer visual identity at launcher and store thumbnail sizes.
+
+The alternative icon changed multiple visual elements rather than a single variable, so this comparison was treated as a general design evaluation rather than a controlled A/B experiment.
+
+### Round 2 — Screenshot Comparison
+
+| Version | Gameplay moment |
+|---|---|
+| A | Player reversing gravity in mid-air |
+| B | Player approaching collectible coins |
+
+**Selected version: A**
+
+### Evaluation Reasons
+
+- Gravity reversal communicates the main gameplay mechanic.
+- The screenshot demonstrates movement between the floor and ceiling.
+- The white player character is easily identifiable.
+
+The intended screenshot order places the gravity-reversal screenshot first and the coin-collection screenshot second.
+
+### Round 3 — Short Description Comparison
+
+**Version A:**
+
+Flip gravity, dodge spikes and feel the rush in a fast-paced arcade runner.
+
+**Version B:**
+
+Defy gravity, collect coins and chase higher scores in a tense arcade runner.
+
+**Selected version: A**
+
+### Evaluation Reasons
+
+- Immediately communicates the gravity-reversal mechanic.
+- Explains the fast-paced nature of the gameplay.
+- Uses clear action verbs to describe the experience.
+
+Version A was selected because it communicates the main gameplay mechanic more directly.
+
+These three comparisons were completed as a developer self-evaluation. Formal peer votes and independent critique reasons were not recorded.
+
+### Store Asset Iterations
+
+Two improvements were identified following the evaluation.
+
+| Asset | Reason | Proposed improvement |
+|---|---|---|
+| Screenshot order | The main gameplay mechanic should be immediately visible | Place the gravity-reversal screenshot first |
+| Short description | The control mechanic could be explained more clearly | Introduce the one-tap gravity-reversal hook |
+
+The revised short description is:
+
+Tap to flip gravity, dodge spikes and feel the rush of an arcade runner.
+
+This version communicates how the player interacts with the game while remaining within the 80-character limit.
+
+The original Version A icon was retained.
+
+The screenshot ordering and revised description were prepared for the final store documentation. Final repository changes and re-verification remain to be confirmed.
+
+### Android Adaptive Launcher Icon
+
+The store listing icon and Android launcher icon have different requirements.
+
+The store icon is a single 512 × 512 image, while the adaptive launcher icon uses separate foreground and background layers.
+
+I prepared the following files using the original Dashline icon:
+
+| File | Dimensions | Description |
+|---|---|---|
+| `launcher-background.png` | 432 × 432 | Opaque navy background |
+| `launcher-foreground.png` | 432 × 432 | White tilted player character on a transparent background |
+
+The foreground character was positioned within the central 264 × 264 pixel safe area to reduce the risk of clipping when Android applies different launcher masks.
+
+Secondary elements such as spikes and movement trails were removed from the foreground to improve readability.
+
+The layers were prepared for the following project directories:
+
+- `docs/store/`
+- `Assets/Art/Icons/`
+
+The next step is assigning both layers in Unity's Android Player Settings under Icon > Adaptive.
+
+### Adaptive Icon Verification
+
+| Requirement | Result |
+|---|---|
+| Foreground dimensions 432 × 432 | PASS |
+| Background dimensions 432 × 432 | PASS |
+| Transparent foreground | PASS |
+| Opaque background | PASS |
+| Character within central safe area | PASS |
+| Unity adaptive icon assignment | PASS |
+| Android home-screen verification | PASS |
+| Second-device launcher verification | PASS |
+
+### Async Pack 3 — Survey Status
+
+A survey template was prepared covering gameplay controls, responsiveness, performance, difficulty, enjoyment and store presence comparisons.
+
+The survey also includes questions about technical issues and suggested improvements.
+
+The requirement for at least ten genuine responses and five to eight feedback insights remains outstanding.
+
+### Reflection
+
+This lab helped me understand how promotional assets can influence a player's first impression of a mobile game.
+
+The developer evaluation identified the original icon, gravity-reversal screenshot and mechanic-focused short description as the preferred options.
+
+Preparing separate adaptive icon layers also demonstrated how Android launchers apply different masks to the same application icon.
