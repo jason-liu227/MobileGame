@@ -30,17 +30,20 @@ public class SceneLoader : MonoBehaviour
 
     public async Awaitable Load(string scene, CancellationToken ct)
     {
-        if (isLoading)
+        if (isLoading || ct.IsCancellationRequested)
             return;
 
         Stopwatch sw = Stopwatch.StartNew();
+
         isLoading = true;
         loadingScreen.SetActive(true);
         bar.value = 0f;
 
+        AsyncOperation op = null;
+
         try
         {
-            AsyncOperation op = SceneManager.LoadSceneAsync(scene);
+            op = SceneManager.LoadSceneAsync(scene);
 
             if (op == null)
             {
@@ -59,18 +62,25 @@ public class SceneLoader : MonoBehaviour
 
             bar.value = 1f;
 
-            // Important: activate BEFORE awaiting completion.
+            // Activate before awaiting completion.
             op.allowSceneActivation = true;
             await op;
 
             sw.Stop();
-            UnityEngine.Debug.Log(
+
+            Debug.Log(
                 $"[perf] scene {scene} loaded in {sw.ElapsedMilliseconds} ms"
             );
         }
         catch (OperationCanceledException)
         {
-            Debug.Log("Scene loading cancelled.");
+            if (op != null && !op.isDone)
+            {
+                op.allowSceneActivation = true;
+                await op;
+            }
+
+            Debug.Log("Scene loading wait cancelled.");
         }
         finally
         {
