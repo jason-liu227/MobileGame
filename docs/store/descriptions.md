@@ -2,7 +2,7 @@
 
 ## Short description A – Gravity mechanic
 
-Flip gravity, dodge spikes and feel the rush in a fast-paced arcade runner.
+Tap to flip gravity, dodge spikes and feel the rush of an arcade runner.
 
 ## Short description B – Challenge and progression
 

@@ -152,8 +152,6 @@ PlayerSettings:
   bundleVersion: 0.10.0
   preloadedAssets:
   - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  - {fileID: -2387433721395285913, guid: 619b61dea022ed8479c03e1019555f5c, type: 2}
-  - {fileID: 11400000, guid: 59859dc8eda2d4645b532a78f5878390, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   xboxOneDisableKinectGpuReservation: 1
@@ -306,7 +304,9 @@ PlayerSettings:
   m_BuildTargetPlatformIcons:
   - m_BuildTarget: Android
     m_Icons:
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 629ea29c9f7b2fb45893b9aacc398699, type: 3}
+      - {fileID: 2800000, guid: 742c37b3f5372d048b4a700b1f7c863e, type: 3}
       m_Width: 432
       m_Height: 432
       m_Kind: 2
