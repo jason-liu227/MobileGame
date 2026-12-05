@@ -17,6 +17,11 @@ public class PauseMenu : MonoBehaviour
         guard.SetPaused(!LifecycleGuard.IsPaused);
     }
 
+    public void OnPausePressed()
+    {
+        guard.SetPaused(true);
+    }
+
     public void OnResumePressed()
     {
         Haptics.Pulse();

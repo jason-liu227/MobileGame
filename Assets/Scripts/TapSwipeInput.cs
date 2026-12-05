@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using UnityEngine.InputSystem.EnhancedTouch;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
@@ -10,6 +13,9 @@ public class TapSwipeInput : MonoBehaviour
     public float tapMax = 0.3f;
 
     private PlayerGravity player;
+
+    private readonly List<RaycastResult> uiHits = new();
+    private PointerEventData pointerData;
 
     void Awake()
     {
@@ -31,23 +37,62 @@ public class TapSwipeInput : MonoBehaviour
         EnhancedTouchSupport.Disable();
     }
 
+    private bool IsOverUI(Vector2 position)
+    {
+        if (EventSystem.current == null)
+            return false;
+
+        if (pointerData == null)
+        {
+            pointerData = new PointerEventData(EventSystem.current);
+        }
+
+        pointerData.Reset();
+        pointerData.position = position;
+
+        uiHits.Clear();
+        EventSystem.current.RaycastAll(pointerData, uiHits);
+
+        foreach (var hit in uiHits)
+        {
+            if (hit.module is GraphicRaycaster &&
+                hit.gameObject.GetComponentInParent<Selectable>() != null)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     void Update()
     {
+        if (LifecycleGuard.IsPaused || player == null)
+            return;
+
         if (Keyboard.current != null &&
-    Keyboard.current.spaceKey.wasPressedThisFrame)
+            Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            // Call the same gravity-reversal method used by your tap input.
             player.FlipGravity();
         }
-        if (LifecycleGuard.IsPaused)
-    return;
+
         foreach (var t in Touch.activeTouches)
         {
             if (t.phase != TouchPhase.Ended)
                 continue;
 
-            float px = swipeDp * Mathf.Max(Screen.dpi, 160f) / 160f;
-            Vector2 d = t.screenPosition - t.startScreenPosition;
+            // Prevent UI interactions from triggering gameplay input.
+            if (IsOverUI(t.startScreenPosition) ||
+                IsOverUI(t.screenPosition))
+            {
+                continue;
+            }
+
+            float px = swipeDp *
+                Mathf.Max(Screen.dpi, 160f) / 160f;
+
+            Vector2 d = t.screenPosition -
+                t.startScreenPosition;
 
             if (d.magnitude >= px)
             {
@@ -56,11 +101,7 @@ public class TapSwipeInput : MonoBehaviour
             else if (t.time - t.startTime < tapMax)
             {
                 Debug.Log("Tap");
-
-                if (player != null)
-                {
-                    player.FlipGravity();
-                }
+                player.FlipGravity();
             }
         }
     }
