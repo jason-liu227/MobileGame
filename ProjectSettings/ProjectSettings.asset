@@ -306,7 +306,9 @@ PlayerSettings:
   m_BuildTargetPlatformIcons:
   - m_BuildTarget: Android
     m_Icons:
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 629ea29c9f7b2fb45893b9aacc398699, type: 3}
+      - {fileID: 2800000, guid: 742c37b3f5372d048b4a700b1f7c863e, type: 3}
       m_Width: 432
       m_Height: 432
       m_Kind: 2

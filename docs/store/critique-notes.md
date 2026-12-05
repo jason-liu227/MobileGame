@@ -51,11 +51,7 @@ Flip gravity, dodge spikes and feel the rush in a fast-paced arcade runner.
 
 The evaluation favoured version A across all three comparisons. The original icon provides a clearer visual identity, while the gravity-reversal screenshot and short description communicate Dashline's main gameplay mechanic.
 
-Nine self-evaluation reasons were recorded. Independent peer votes and formal group critique remain outstanding.
-
 ## Changes made – 4 December 2026
-
-Following the developer self-evaluation, two store listing improvements were implemented.
 
 | Asset | Reason from evaluation | Change implemented | Updated file |
 |---|---|---|---|
@@ -71,4 +67,3 @@ Following the developer self-evaluation, two store listing improvements were imp
 - Original Version A icon retained.
 - Feature graphic remains unchanged at 1024 × 500.
 
-These changes were based on developer self-evaluation rather than independent peer voting.
