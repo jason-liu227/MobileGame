@@ -768,7 +768,7 @@ The next step is assigning both layers in Unity's Android Player Settings under 
 | Character within central safe area | PASS |
 | Unity adaptive icon assignment | PASS |
 | Android home-screen verification | PASS |
-| Second-device launcher verification | PASS |
+| Second-device launcher verification | Not independently confirmed for the final release |
 
 ### Async Pack 3 — Survey Status
 
@@ -785,3 +785,67 @@ This lab helped me understand how promotional assets can influence a player's fi
 The developer evaluation identified the original icon, gravity-reversal screenshot and mechanic-focused short description as the preferred options.
 
 Preparing separate adaptive icon layers also demonstrated how Android launchers apply different masks to the same application icon.
+
+---
+
+## Week 11 — Lab A: Frame Pacing, Rendering and Lifecycle Safety
+
+### Description
+I captured Perfetto presentation intervals and investigated rendering using AGI and Unity Profiler on my Samsung Galaxy S25 FE. I also updated lifecycle-sensitive asynchronous operations, wallet persistence and the simulated purchase flow.
+
+### Evaluation
+- Perfetto: 591 presentation intervals, mean 16.675 ms, p99 19.145 ms.
+- Selected Unity CPU frame: 20.39 ms; FinishFrameRendering 15.91 ms, including 8.53 ms waiting for presentation.
+- Selected frame GC allocation: 455 B, compared with 99 B in an earlier capture.
+- Frame Debugger: two sprite batches using different shaders; 7 SetPass calls in the rendering capture.
+- Resume, persistence and normal scene-transition tests passed in the recorded development testing.
+
+### Analysis
+AGI captured a Vulkan frame but replay failed on the Xclipse 940. The CPU presentation wait identifies an investigation target, not a confirmed GPU bottleneck. The GC increase also needs investigation: the captures were not matched, and debug text updates are a possible contributor rather than a proven cause. Cancellation tokens and a shared pause event reduced the risk of delayed actions completing during interruptions. Unity scene loading itself cannot be cancelled once started, so cleanup must allow activation to finish.
+
+### Action
+Investigate shader consistency and allocation call stacks; remove diagnostic UI before release. Retain the lifecycle regression evidence in `docs/CA3/qa/resume-tests.md` and the rendering and pacing reports in `docs/CA3/perf/`.
+
+## Week 11 — Lab B: Feedback, Fixes and QA Evidence
+
+### Description
+I reviewed four survey responses against the target of ten, organised the bug register and updated input handling to prevent UI taps from also reversing gravity. I corrected a pause-menu visibility issue and changed applicable lit sprites to unlit materials.
+
+### Evaluation
+Two of four respondents reported the upgrade input conflict; two found the upgrade purpose unclear. The upgrade input conflict and pause-menu issue were corrected. Five subsequent visual and gameplay regression checks passed.
+
+| Capture (three 10-second windows each) | Mean of window averages | Highest window p99 |
+|---|---:|---:|
+| Before input fix | 16.74 ms | 16.88 ms |
+| After input fix / before pause correction | 16.74 ms | 17.03 ms |
+| After pause correction and shader changes | 16.74 ms | 16.88 ms |
+
+### Analysis
+The input fix improved control reliability, not measured frame pacing. The final capture showed a 0.15 ms lower highest-window p99 than the intermediate capture, but the pause correction intervened and no controlled repeat isolated the shader change. These short captures cannot establish the ten-minute thermal target. Four responses, all from Samsung users, limit the generalisability of the survey. The upgrade placement, touch-target sizes and onboarding remain concerns.
+
+### Action
+Keep the raw survey and document unresolved issues in `docs/QA/`. Repeat matched performance captures before attributing gains to a particular optimisation. Document local telemetry, saves and the retained INTERNET permission; offline gameplay does not require network access. Remove the frame sampler and debug controls for release.
+
+## Week 12 — Lab A: Final Release Rehearsal
+
+**Date:** 6 December 2026  
+**Release:** 1.0.0 (versionCode 11)
+
+### Description
+I implemented the About/Build Info panel and built the final Android APK. I checked the installed package with ADB rather than relying solely on Unity settings.
+
+### Evaluation
+| Release measurement | Result |
+|---|---|
+| Device | Samsung Galaxy S25 FE, Android 16 |
+| Minimum / target SDK | 26 / 36 |
+| APK size | 33,537,290 bytes (31.98 MiB) |
+| Cold launch TotalTime | 149 ms (one sample) |
+| DEBUGGABLE flag | Absent |
+| Requested permissions | INTERNET, VIBRATE, package-specific dynamic receiver permission |
+
+### Analysis
+Compared with Week 5, APK size fell from 57.44 to 31.98 MiB (44.3%). The single final cold launch was 69.2% below the earlier 484 ms median, but this is not a controlled comparison or a time-to-interactive measurement. The absent DEBUGGABLE flag supports release configuration; it does not independently prove signing-key continuity or the absence of debug UI. I updated the release documentation to avoid the inconsistent versions and incomplete known-issues reporting identified in CA2.
+
+### Action
+Complete the second-phone installation, About and lifecycle smoke tests, permission checks and cold launch. Confirm the final launcher icon, signing configuration, build log and removal of debug controls. Record and review the 90-second-or-shorter play-through, verify evidence links and tracked files, and commit the journal and QA documentation. Record remaining results in `docs/QA/release-checklist.md` and `docs/QA/performance.md` before submission.
