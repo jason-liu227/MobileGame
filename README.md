@@ -1,196 +1,93 @@
 # MobileGame — Dashline
 
 **Game:** Dashline — 2D Gravity-Reversal Endless Runner  
-**Engine:** Unity 6.6  
+**Engine:** Unity 6.6 (6000.6.0f1)  
 **Platform:** Android  
-**Current documented version:** 0.8.0  
-**Package name:** `com.jason.mobilegame`
+**CA3 release:** 1.0.0 (versionCode 11)  
+**Package:** `com.jason.mobilegame`
 
-## Game Overview
+## Game overview
 
-Dashline is a 2D endless runner where the player avoids obstacles by reversing gravity between the floor and ceiling.
-
-The objective is to survive for 120 seconds while collecting coins and earning points. Coins can be spent on upgrades that increase movement speed and score rewards.
-
-The game includes a main menu, gameplay scene, result screen, pause/resume functionality, local save data, and selectable performance settings.
+Dashline is a 2D runner in which the player reverses gravity between the floor and ceiling to avoid obstacles. The objective is to survive for 120 seconds while collecting coins and earning points. Coins can be spent on upgrades that increase movement speed and score rewards. The game uses a geometric visual style and includes main menu, gameplay, results, pause/resume, local progress saving and selectable performance settings.
 
 ## Controls
 
 | Action | Control |
 |---|---|
-| Reverse gravity | Tap the screen during gameplay |
-| Pause / resume | Use the on-screen pause and resume controls |
-| Restart a run | Select Retry on the result screen |
-| Change performance settings | Use the Settings menu |
-| Select device quality | Choose Auto, Low, Mid or High |
+| Reverse gravity | Tap the gameplay area |
+| Pause / resume | On-screen Pause / Resume controls |
+| Restart | Retry on the result screen |
+| Purchase upgrade | Upgrade button, using collected coins |
+| Quality and haptics | Settings menu |
+| Build information | About panel from the main menu |
 
-## Device Targets
+## Device targets and release verification
 
 | Setting | Value |
 |---|---|
-| Primary test device | Samsung Galaxy S25 FE (SM-S731B) |
-| Android version | Android 16 (API 36) |
-| Processor | Exynos 2400 |
-| GPU | Xclipse 940 |
-| Graphics API | Vulkan |
-| Target architecture | ARM64 |
-| Package name | `com.jason.mobilegame` |
+| Primary device | Samsung Galaxy S25 FE (SM-S731B) |
+| OS | Android 16 (API 36) |
+| CPU / GPU | Exynos 2400 / Xclipse 940 |
+| Graphics API | Vulkan (recorded on primary device) |
+| Architecture | ARM64 release build configuration |
+| Minimum SDK | 26 (Android 8.0), verified by ADB |
+| Target SDK | 36, verified by ADB |
 | Default performance target | 60 FPS |
-| Minimum Android API | 26 (previously documented; verify in Player Settings) |
+| Release APK | `Builds/Final/Dashline-1.0.0-arm64.apk` |
 
-The game has primarily been tested on the Samsung Galaxy S25 FE. Compatibility with other Android devices is not fully verified.
+The installed release on the primary phone reported versionName 1.0.0, versionCode 11, minSdk 26 and targetSdk 36. The DEBUGGABLE flag was absent. The APK is 33,537,290 bytes (31.98 MiB). A single cold launch returned `Status: ok`, `LaunchState: COLD` and `TotalTime: 149` ms. Second-device verification and the complete final-release smoke test are not yet documented. Minimum SDK is a configuration value, not proof of compatibility with every supported Android version.
 
-### Android Bootstrap Information
+## Build and installation
 
-```text
-[Boot] samsung SM-S731B | Android OS 16 / API-36
-(BP2A.250605.031.A3/S731BXXS6AZCH)
-Vulkan | 1080x2340 @ 450 dpi
-```
+### Development profile
 
-## Build Profiles
+Use the Android development configuration for Unity Profiler, logcat and diagnostic measurements. Historical development measurements are not final-release benchmarks.
 
-The Unity project uses Android build profiles for development and release testing.
+### Release profile
 
-**Android Development**
+1. Clone the repository and open it in Unity Hub using Unity 6.6 (6000.6.0f1). Install Android Build Support, SDK, NDK and OpenJDK through Unity Hub if needed.
+2. Open **File → Build Profiles**, select Android and verify the required menu, gameplay and result scenes are enabled.
+3. In **Project Settings → Player → Android**, use the settings below.
 
-- Used for debugging and profiling.
-- Development Build and profiler connection can be enabled.
-- Used to collect Unity Profiler and Android logcat measurements.
-
-**Android Release**
-
-- Used for the final CA2 APK.
-- Development Build disabled.
-- IL2CPP scripting backend.
-- ARM64 architecture.
-- APK output rather than Android App Bundle.
-- Release signing enabled.
-
-## Android Release Build Steps
-
-### 1. Open the Unity Project
-
-1. Clone the repository.
-2. Open the project using Unity Hub.
-3. Select Unity 6.6.
-4. Allow Unity to import the project and resolve its packages.
-
-### 2. Select the Android Build Profile
-
-1. Open **File → Build Profiles**.
-2. Select the Android Release profile.
-3. Switch the active platform to Android if necessary.
-4. Verify that the required scenes are included and enabled in the build.
-
-### 3. Verify Android Player Settings
-
-Open **Edit → Project Settings → Player → Android**.
-
-Under **Other Settings**, confirm:
-
-| Setting | Required value |
+| Setting | CA3 release value |
 |---|---|
+| Product name | Dashline |
+| Package | `com.jason.mobilegame` |
+| Version | 1.0.0 |
+| Bundle Version Code | 11 |
 | Scripting Backend | IL2CPP |
-| Target Architectures | ARM64 |
-| Package Name | `com.jason.mobilegame` |
-| Version | `0.9.0` |
-| Bundle Version Code | `9` |
-| Minimum API Level | Verify against the project configuration |
+| Target architecture | ARM64 |
+| Minimum API | Android 8.0 (API 26) |
+| Target API | Automatic (highest installed; final APK resolved to 36) |
+| Development Build / Autoconnect Profiler | Off |
+| Deep Profiling / Script Debugging | Off |
+| Build App Bundle | Off |
 
-The version and version code above reflect the documented Week 8 release. Confirm that they still match the final CA2 build before packaging.
+4. Under Publishing Settings, enable Custom Keystore and select the original CA1 release keystore and its existing alias. Enter credentials locally. Keep the keystore, passwords and backup outside Git. The signing certificate identity and full build log have not been independently audited here.
+5. Check the adaptive icon, About panel and BuildInfo asset. The build date, Git hash and versionCode should match the build being produced. Remove developer-only FPS/thermal overlays, FrameTimeSampler and DebugShotButton from the release configuration; retain the underlying performance system and coursework source scripts. Verify no Quit/Exit UI remains.
+6. Build the APK to `Builds/Final/Dashline-1.0.0-arm64.apk`. For subsequent changed builds, increase versionCode and update BuildInfo accordingly. Keep APKs and videos out of Git.
 
-### 4. Configure Release Signing
+### Install and verify
 
-Open **Player Settings → Publishing Settings**.
-
-The project uses a release keystore stored locally at:
-
-```text
-C:\dashline-release.keystore
-```
-
-Keystore details:
-
-- Alias: `dashline`
-- Validity: 50 years
-
-Enable custom keystore signing, select the correct keystore and alias, and enter the required passwords.
-
-**Security:** Do not commit the keystore file or its passwords to Git. The keystore must be available locally when producing the signed APK.
-
-### 5. Configure the Final Build
-
-In the Android Release Build Profile, verify:
-
-- Development Build: **Off**
-- Autoconnect Profiler: **Off**
-- Script Debugging: **Off**
-- Build App Bundle (Google Play): **Off**
-- Architecture: **ARM64**
-- Signing: **Release keystore**
-
-Build the APK using **Build**, not Build And Run, so the output file can be retained for submission.
-
-Save the resulting APK in the CA2 submission's `APK/` folder.
-
-Example:
-
-```text
-MobileGame-Ca2/APK/Mobilegame-0.9.0-arm64.apk
-```
-
-This is a suggested output filename; use the actual name of the APK you build.
-
-### 6. Install and Test on Android
-
-Connect the Samsung phone using USB and enable USB debugging.
-
-Open PowerShell in the directory containing Android SDK platform tools, or use `adb` if it is already available on your PATH.
-
-Check that the device is detected:
+From PowerShell in Android SDK platform-tools, with USB debugging enabled and one phone connected:
 
 ```powershell
-.\adb.exe devices
+.\adb.exe devices -l
+.\adb.exe install -r "C:\MobileGame\Builds\Final\Dashline-1.0.0-arm64.apk"
+.\adb.exe shell dumpsys package com.jason.mobilegame | Select-String "versionCode|versionName|minSdk|targetSdk"
+.\adb.exe shell dumpsys package com.jason.mobilegame | Select-String "requested permissions:" -Context 0,8
+.\adb.exe shell dumpsys package com.jason.mobilegame | Select-String "DEBUGGABLE"
+.\adb.exe shell am force-stop com.jason.mobilegame
+.\adb.exe shell am start -W com.jason.mobilegame/com.unity3d.player.UnityPlayerGameActivity
 ```
 
-Install the release APK:
+The path assumes the repository is cloned to `C:\MobileGame`. The DEBUGGABLE search should return no output. For manual sideloading, transfer the APK to the phone and allow installation from the relevant source if Android requests it. A signing-key mismatch may require uninstalling an older build, which deletes its local progress.
 
-```powershell
-.\adb.exe install -r "C:\path\to\Mobilegame-0.9.0-arm64.apk"
-```
+On each test phone, check the launcher icon, About information, complete gameplay session, Home/return, Back navigation, pause/resume, progress persistence and absence of developer overlays. Record results in the release checklist rather than assuming a pass.
 
-Launch the game:
+## Performance and quality settings
 
-```powershell
-.\adb.exe shell monkey -p com.jason.mobilegame 1
-```
-
-View Unity logcat output:
-
-```powershell
-.\adb.exe logcat -s Unity
-```
-
-Replace the example APK path with the location of the actual release build.
-
-### 7. Verify the Release
-
-Confirm that:
-
-- The APK installs and launches successfully.
-- The game reaches the main menu.
-- A complete gameplay run can be played.
-- Pause and resume work.
-- Saved progress survives a relaunch.
-- Settings and performance-tier selection work.
-- No blocking crashes occur.
-
-The CA2 submission must include a release-signed APK that can be installed without requiring ADB.
-
-## Performance and Quality Settings
-
-Dashline supports three device-quality tiers.
+The DeviceTier system selects a quality tier using memory and CPU core count. Players can choose Auto, Low, Mid or High. Auto selected Mid on the primary phone in historical testing. The following are the previously documented tier settings; they have not been independently remeasured on the final APK.
 
 | Setting | Low | Mid | High |
 |---|---|---|---|
@@ -199,75 +96,54 @@ Dashline supports three device-quality tiers.
 | Shadows | Off | 20 m / 1024 | 40 m / 2048 |
 | Target FPS | 30 | 60 | 60 |
 
-The `DeviceTier` system automatically selects a tier using device memory and CPU core count. Players can select Auto, Low, Mid or High from the settings menu.
+## Performance evidence
 
-On the Samsung Galaxy S25 FE, automatic selection was verified as **Mid** in Android logcat.
+| Measurement | Result | Context |
+|---|---|---|
+| Cold start | 484 ms | Week 5 median, development build |
+| Cold start | 374 ms | Week 8 single launch |
+| Cold start | 149 ms | Final release, single launch |
+| APK size | 57.44 → 31.98 MiB | Week 5 vs final release |
+| Mean frame time | 16.74 ms | Latest Week 11 development sampling |
+| Highest window p99 | 16.88 ms | Latest Week 11 development sampling |
+| Near-end thermal p99 | 17.08 ms | Week 7 ten-minute soak, historical build |
+| Total PSS | 388.6 MiB | Week 9 retest, profiler disconnected |
 
-## Performance Evidence
+The final APK is approximately 44.3% smaller than the Week 5 APK; the single final cold launch is approximately 69.2% shorter than the Week 5 median. Different build configurations and sample counts prevent causal attribution. The Week 11 input fix prevented Upgrade taps from reversing gravity; functional regression tests were reported as passed. The highest window p99 was 16.88 ms before that fix and 17.03 ms in the subsequent capture. After the pause-menu correction and shader changes it was 16.88 ms. These are individual-window percentiles, not pooled percentiles. The shader effect was not isolated or reproduced in a controlled repeat.
 
-Android testing includes:
+AGI frame capture succeeded but replay failed on the Xclipse 940; Unity Profiler and Perfetto supplied fallback evidence. A selected CPU frame measured 20.39 ms, including 8.53 ms presentation wait. GPU execution time was unavailable, so no definitive CPU/GPU bottleneck classification is claimed. Selected-frame GC allocation increased from 99 B in Week 5 to 455 B in Week 11; different captures do not establish the cause. Removing debug UI is a release action, not proof of a measured GC improvement. Final-release GC and sustained thermal performance remain unmeasured.
 
-- Frame-time measurements and Unity Profiler captures.
-- Object pooling measurements.
-- Android startup and loading times.
-- Memory Profiler measurements and memory budgets.
-- Adaptive Performance and thermal-soak testing.
-- Android pause/resume and resilience testing.
+## Data storage and telemetry
 
-Detailed results are recorded in:
+Gameplay progress and settings are stored locally using PlayerPrefs. Telemetry events such as `session_start`, `level_start`, `level_complete`, `level_fail` and `upgrade_purchased` are recorded in Unity logs and local `telemetry.log`. Development telemetry may be manually exported for analysis; no automatic remote analytics upload is documented. Gameplay does not require internet access, although the installed APK retains the INTERNET permission. VIBRATE supports haptics; the internal dynamic receiver permission protects Android broadcast receivers. See the [privacy statement](docs/privacy-statement.md) for details.
 
-- `docs/CA2/baseline/Performance_Baseline.md`
-- `docs/CA2/baseline/baseline-sheet.md`
-- `docs/CA2/baseline/bottleneck-01.md`
-- `docs/CA2/baseline/perf-modes.md`
+## Known issues and limitations
 
-## Data Storage and Telemetry
+- Onboarding and upgrade purpose remain UX concerns; survey feedback identified upgrade clarity and visual feedback issues. Resolution is not confirmed.
+- Previous feedback identified undersized touch targets and Upgrade placement over the play lane. The input conflict was fixed, but target dimensions and placement have not been independently verified as corrected.
+- Pause-menu visibility was reported fixed; final-release regression evidence remains to be recorded.
+- Rendering optimisation benefit is provisional; GPU timing, GC root cause and final-release sustained performance remain unverified.
+- Survey participation was four responses against a target of ten, limiting generalisability.
+- Second-phone compatibility and final-release smoke-test results are pending documentation.
 
-Dashline stores gameplay progress locally.
+See the [bug register](docs/QA/bugs.md) for severity, reproduction, status and evidence. Historical resilience tests passed; this is not a claim that the release is defect-free.
 
-The economy includes coin collection, spending and upgrades.
+## CA3 evidence and submission
 
-Gameplay telemetry records events such as:
+| Document | Purpose |
+|---|---|
+| [Release checklist](docs/QA/release-checklist.md) | Build settings, permissions and installed release verification |
+| [Performance](docs/QA/performance.md) | Historical baselines, fixes and release measurements |
+| [Test plan](docs/QA/test-plan.md) | Resilience and regression testing |
+| [Bug register](docs/QA/bugs.md) | Known issues and fixes |
+| [Survey analysis](docs/QA/survey.md) | Playtest findings and limitations |
+| [Privacy statement](docs/privacy-statement.md) | Local storage, telemetry and permissions |
+| [Resume tests](docs/CA3/qa/resume-tests.md) | Lifecycle evidence |
+| [Perfetto analysis](docs/CA3/perf/perfetto-2026-11-23.md) | Frame pacing evidence |
+| [AGI analysis](docs/CA3/perf/agi-2026-11-23.md) | Rendering investigation and fallback |
 
-- `session_start`
-- `level_start`
-- `level_complete`
-- `level_fail`
-- `upgrade_purchased`
+The CA3 release package is intended to contain the signed APK and `Builds/Final/final-playthrough.mp4` (90 seconds or less), with the QA dossier and reflective journal retained in the repository/submission. The video, second-device evidence and final release tag `v1.0-CA3` are not confirmed complete at the time of this update. Keep generated builds, videos and large raw profiler captures outside Git where practical; retain concise evidence summaries and provide required raw evidence through the submission or release attachments. Existing tracked large files require a separate repository audit; adding ignore rules alone does not remove tracked files.
 
-Telemetry is recorded locally through Unity logs and `telemetry.log`. No third-party analytics service is required.
+## AI assistance
 
-The event definitions are documented in `docs/CA2/Economy_Telemetry_Map.md`.
-
-## Known Issues
-
-No gameplay-blocking bugs or crashes were identified during the completed Android testing.
-
-Testing limitations and remaining verification items are documented in [KnownIssues.md](KnownIssues.md).
-
-## CA2 Submission
-
-The final Moodle submission contains:
-
-```text
-CA2_Submission/
-├── APK/
-│   └── [Release-signed APK]
-├── Video/
-│   └── [3–5 minute gameplay recording]
-├── Docs/
-│   ├── Performance_Baseline.md
-│   ├── Economy_Telemetry_Map.md
-│   └── Reflective_Journal.md
-├── README.md
-├── KnownIssues.md
-└── LINKS.txt
-```
-
-`LINKS.txt` contains the repository URL and the Git release tag corresponding to the submitted build.
-
-## AI Assistance
-
-ChatGPT was used to assist with Unity development troubleshooting, performance measurement interpretation, and the drafting and formatting of technical documentation.
-
-Generated suggestions and documentation were reviewed against the project's implementation, Android test results and Unity Profiler measurements. Final responsibility for the implementation, verification and submitted work remains with the developer.
+ChatGPT assisted with Unity troubleshooting, interpretation of performance measurements and drafting technical documentation. Reported test results and limitations are distinguished from recommendations and unverified settings. Final responsibility for implementation, verification and submitted work remains with the developer.

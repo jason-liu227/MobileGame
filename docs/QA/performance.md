@@ -214,7 +214,7 @@ BUG-002: applicable lit sprite materials were changed to unlit where lighting wa
 | Latest short gameplay p99 | 16.88 ms | Within numeric threshold; not a new 10-minute soak |
 | Latest functional regression checks | 5/5 PASS | User-confirmed |
 
-All p99 comparisons use the highest reported window percentile where specified, not a pooled percentile. Different capture methods and build versions are not directly interchangeable. The numeric Android versionCode remains unverified. Disable the development sampler before release; completion was not confirmed.
+All p99 comparisons use the highest reported window percentile where specified, not a pooled percentile. Different capture methods and build versions are not directly interchangeable. The numeric Android versionCode for the historical development captures remains unverified. Final release versionCode 11 is verified below. Sampler removal was not independently inspected.
 
 ## CA3 evidence links
 
@@ -225,3 +225,25 @@ All p99 comparisons use the highest reported window percentile where specified, 
 - [Test plan](test-plan.md)
 
 Historical thermal evidence links above are preserved from the original baseline; their relative locations should be interpreted from the original baseline directory. No new thermal or memory captures are claimed.
+
+
+## Week 12 Lab A — Final release rehearsal (6 December 2026)
+
+| Field | Result |
+|---|---|
+| APK | `Builds/Final/Dashline-1.0.0-arm64.apk` |
+| Size | 33,537,290 bytes (31.98 MiB) |
+| Version name / code | 1.0.0 / 11 |
+| Minimum / target SDK | 26 / 36 |
+| DEBUGGABLE | Absent (user-confirmed empty ADB search) |
+
+| Device | Android | versionCode | Cold start TotalTime | Session note |
+|---|---|---|---|---|
+| Samsung Galaxy S25 FE | 16 | 11 | 149 ms | Successful cold launch; complete release smoke-test results not separately supplied |
+| Second phone | Pending | Pending | Pending | Installation and session verification outstanding |
+
+ADB reported `Status: ok`, `LaunchState: COLD`, `TotalTime: 149`, `WaitTime: 150`, and `Complete` after force-stop. Activity: `com.jason.mobilegame/com.unity3d.player.UnityPlayerGameActivity`.
+
+The 149 ms single cold launch is below the 5,000 ms budget and 69.2% below the Week 5 median of 484 ms (60.2% below the Week 8 single result of 374 ms). APK size decreased approximately 44.3% from 57.44 MiB. Build configurations and sample counts differ; these are descriptive comparisons, not controlled causal measurements. No new release GC, memory, thermal or p99 measurements are claimed.
+
+See [release checklist](release-checklist.md). Second-device results and final recording remain outstanding.
